@@ -1,0 +1,48 @@
+{
+  "name": "fortune-guide",
+  "displayName": "Fortune Guide",
+  "description": "Get a light, entertainment-only fortune reading based on your question and optional profile (zodiac, topic). Uses tarot, zodiac, numerology, or general style. For fun only—no guaranteed predictions.",
+  "version": "1.0.0",
+  "category": "fun",
+  "apiEndpoint": "https://your-domain.com/api/fortune-guide",
+  "httpMethod": "POST",
+  "auth": {
+    "type": "none"
+  },
+  "functionDefinition": {
+    "name": "fortune-guide",
+    "description": "Call this tool when the user asks for a fortune reading, tarot reading, zodiac-based advice, numerology insight, or any playful or mystical prediction about their future, love, career, money, or health. Use it when they want a fun, entertainment-style fortune, horoscope, or guidance—not for serious legal, medical, or financial advice. Always provide the user's question and choose a divination method (tarot, zodiac, numerology, or general).",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "question": {
+          "type": "string",
+          "description": "The user's question or topic they want a fortune reading about (e.g. 'Will I have good luck this week?', 'What does love hold for me?'). Required."
+        },
+        "divination_method": {
+          "type": "string",
+          "enum": ["tarot", "zodiac", "numerology", "general"],
+          "description": "The style of fortune: 'tarot' for card-style, 'zodiac' for star-sign based, 'numerology' for number-based, or 'general' for a general mystical reading. Required."
+        },
+        "zodiac_sign": {
+          "type": "string",
+          "description": "User's zodiac/star sign (e.g. Aries, Leo, Scorpio). Optional; especially relevant when divination_method is 'zodiac'."
+        },
+        "birth_date": {
+          "type": "string",
+          "description": "User's birth date in YYYY-MM-DD format. Optional; can be used for personalization."
+        },
+        "topic": {
+          "type": "string",
+          "enum": ["love", "career", "money", "health", "general"],
+          "description": "Area of life the question is about: love, career, money, health, or general. Optional."
+        },
+        "language": {
+          "type": "string",
+          "description": "Preferred language for the reading (e.g. zh-CN, en). Optional; defaults to zh-CN if not provided."
+        }
+      },
+      "required": ["question", "divination_method"]
+    }
+  }
+}
